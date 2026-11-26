@@ -1,0 +1,77 @@
+{
+  "name": "qrmake",
+  "version": "1.0.0",
+  "description": "Generate QR codes as SVG, PNG, data URLs or terminal text. From-scratch ISO/IEC 18004 encoder (versions 1-40, L/M/Q/H, numeric/alphanumeric/byte/kanji, optimal segments), sync pure-JS PNG, Wi-Fi/vCard/email helpers, CLI. ESM + CommonJS, zero dependencies.",
+  "keywords": [
+    "qr",
+    "qrcode",
+    "qr-code",
+    "qrcode-generator",
+    "qr-generator",
+    "qrcode-terminal",
+    "qr-image",
+    "barcode",
+    "2d-barcode",
+    "svg",
+    "png",
+    "data-url",
+    "terminal",
+    "cli",
+    "wifi",
+    "vcard",
+    "mecard",
+    "reed-solomon",
+    "iso-18004",
+    "zero-dependency"
+  ],
+  "license": "MIT",
+  "author": "ckgiri",
+  "homepage": "https://github.com/ckgiri/qrmake#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/qrmake.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ckgiri/qrmake/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "qrmake": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsup",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
