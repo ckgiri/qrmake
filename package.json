@@ -1,6 +1,6 @@
 {
   "name": "qrmake",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Generate QR codes as SVG, PNG, data URLs or terminal text. From-scratch ISO/IEC 18004 encoder (versions 1-40, L/M/Q/H, numeric/alphanumeric/byte/kanji, optimal segments), sync pure-JS PNG, Wi-Fi/vCard/email helpers, CLI. ESM + CommonJS, zero dependencies.",
   "keywords": [
     "qr",
